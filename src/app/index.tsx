@@ -7,6 +7,7 @@ import ConnectionDot from '../components/ConnectionDot';
 import ProductListItem from '../components/ProductListItem';
 import SearchInput from '../components/SearchInput';
 import Toggle, { ToggleOption } from '../components/Toggle';
+import useDebouncedValue from '../hooks/useDebouncedValue';
 import useTickers from '../hooks/useTickers';
 import { useFavoritesStore } from '../state/favoritesStore';
 import { SYMBOLS, ProductSymbol } from '../services/config';
@@ -24,8 +25,9 @@ export default function ListScreen() {
   const [search, setSearch] = useState('');
   const tickers = useTickers(SYMBOLS);
   const favorites = useFavoritesStore((state) => state.favorites);
+  const debouncedSearch = useDebouncedValue(search);
 
-  const query = search.trim().toLowerCase();
+  const query = debouncedSearch.trim().toLowerCase();
   const visibleSymbols = SYMBOLS.filter((symbol) => {
     if (filter === 'favorites' && !favorites.includes(symbol)) return false;
     if (!query) return true;
