@@ -8,6 +8,7 @@ import ProductListItem from '../components/ProductListItem';
 import SearchInput from '../components/SearchInput';
 import Toggle, { ToggleOption } from '../components/Toggle';
 import useTickers from '../hooks/useTickers';
+import { useFavoritesStore } from '../state/favoritesStore';
 import { SYMBOLS, ProductSymbol } from '../services/config';
 import { colors } from '../theme';
 
@@ -22,9 +23,11 @@ export default function ListScreen() {
   const [filter, setFilter] = useState<Filter>('all');
   const [search, setSearch] = useState('');
   const tickers = useTickers(SYMBOLS);
+  const favorites = useFavoritesStore((state) => state.favorites);
 
   const query = search.trim().toLowerCase();
   const visibleSymbols = SYMBOLS.filter((symbol) => {
+    if (filter === 'favorites' && !favorites.includes(symbol)) return false;
     if (!query) return true;
     const name = tickers[symbol]?.description ?? '';
     return symbol.toLowerCase().includes(query) || name.toLowerCase().includes(query);
@@ -56,6 +59,13 @@ export default function ListScreen() {
           <ProductListItem symbol={item} ticker={tickers[item]} />
         )}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ListEmptyComponent={
+          <AppText size={14} color={colors.muted} style={styles.empty}>
+            {filter === 'favorites' && !query
+              ? 'No favorites yet — tap ★ on a product to add it.'
+              : 'No products match your search.'}
+          </AppText>
+        }
       />
     </View>
   );
@@ -76,4 +86,5 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   separator: { height: StyleSheet.hairlineWidth, backgroundColor: '#ddd' },
+  empty: { textAlign: 'center', marginTop: 48, paddingHorizontal: 24 },
 });
