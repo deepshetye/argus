@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-import { Stack } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import AppText from '../components/AppText';
 import ConnectionDot from '../components/ConnectionDot';
 import ProductListItem from '../components/ProductListItem';
+import ScreenHeader from '../components/ScreenHeader';
 import SearchInput from '../components/SearchInput';
 import Toggle, { ToggleOption } from '../components/Toggle';
 import useDebouncedValue from '../hooks/useDebouncedValue';
@@ -37,8 +36,7 @@ export default function ListScreen() {
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView edges={['top']} style={styles.header}>
+      <ScreenHeader>
         <View style={styles.headerRow}>
           <View style={styles.brand}>
             <AppText size={22} weight="700">
@@ -53,7 +51,7 @@ export default function ListScreen() {
           value={search}
           onChangeText={setSearch}
         />
-      </SafeAreaView>
+      </ScreenHeader>
       <FlatList
         data={visibleSymbols}
         keyExtractor={(symbol) => symbol}
@@ -75,11 +73,6 @@ export default function ListScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: {
-    backgroundColor: colors.headerBg,
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-  },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   headerRow: {
     flexDirection: 'row',

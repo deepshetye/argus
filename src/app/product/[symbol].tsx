@@ -1,18 +1,53 @@
-import { Button, StyleSheet, Text, View } from 'react-native';
-import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import AppText from '../../components/AppText';
+import FavoriteStar from '../../components/FavoriteStar';
+import ScreenHeader from '../../components/ScreenHeader';
+import useTickers from '../../hooks/useTickers';
+import { colors } from '../../theme';
 
 export default function DetailScreen() {
-  const { symbol } = useLocalSearchParams<{ symbol: string }>();
+  const { symbol = '' } = useLocalSearchParams<{ symbol: string }>();
+  const tickers = useTickers(symbol ? [symbol] : []);
+  const ticker = tickers[symbol];
+
   return (
-    <View style={styles.container}>
-      <Stack.Screen options={{ title: symbol }} />
-      <Text style={styles.title}>Product Detail: {symbol}</Text>
-      <Button title="Back to list" onPress={() => router.back()} />
+    <View style={styles.screen}>
+      <ScreenHeader>
+        <View style={styles.headerRow}>
+          <Pressable hitSlop={10} onPress={() => router.back()} accessibilityLabel="Go back">
+            <AppText size={22} weight="600">
+              ←
+            </AppText>
+          </Pressable>
+          <View style={styles.titleBlock}>
+            <AppText size={18} weight="700">
+              {symbol}
+            </AppText>
+            <AppText size={12} color={colors.muted}>
+              {ticker?.description ?? ''}
+            </AppText>
+          </View>
+          <FavoriteStar symbol={symbol} size={22} />
+        </View>
+      </ScreenHeader>
+      <View style={styles.body}>
+        <AppText size={14} color={colors.muted}>
+          Ticker stats, orderbook and trades coming next.
+        </AppText>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
-  title: { fontSize: 20, fontWeight: '600' },
+  screen: { flex: 1 },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 10,
+  },
+  titleBlock: { flex: 1, gap: 2 },
+  body: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

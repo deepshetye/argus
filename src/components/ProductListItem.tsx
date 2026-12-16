@@ -2,10 +2,10 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import type { TickerMessage } from '../services/types';
-import { useFavoritesStore, useIsFavorite } from '../state/favoritesStore';
 import { formatChange, formatPrice } from '../utils/formatters';
 import { colors } from '../theme';
 import AppText from './AppText';
+import FavoriteStar from './FavoriteStar';
 
 type Props = {
   symbol: string;
@@ -13,20 +13,10 @@ type Props = {
 };
 
 function ProductListItem({ symbol, ticker }: Props) {
-  const isFavorite = useIsFavorite(symbol);
-  const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
   const change = ticker ? parseFloat(ticker.ltp_change_24h) - 1 : 0;
   return (
     <Pressable style={styles.row} onPress={() => router.push(`/product/${symbol}`)}>
-      <Pressable
-        hitSlop={10}
-        onPress={() => toggleFavorite(symbol)}
-        accessibilityLabel={isFavorite ? `Unfavorite ${symbol}` : `Favorite ${symbol}`}
-      >
-        <AppText size={20} color={isFavorite ? '#f59e0b' : '#d1d5db'}>
-          ★
-        </AppText>
-      </Pressable>
+      <FavoriteStar symbol={symbol} />
       <View style={[styles.cell, styles.grow]}>
         <AppText size={16} weight="600" color="#111">
           {symbol}
