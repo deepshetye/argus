@@ -91,6 +91,8 @@ src/
 - Trades live in a capped ring buffer (30) — constant memory at any frequency. Rows are memoized and keyed by id; the arrival flash animates opacity only, on the native driver.
 - List rows are memoized; `tabular-nums` prevents numeric width shimmer; search input debounces filtering.
 
+Measured (iOS simulator, **release** build, detail screen open, server at max rates — trades 1–5 ms, 500-level orderbook 5–10 ms, ticker 5–10 ms, sustained 80 s): CPU ~45% of one core (idle ~30%), memory flat at ~350 MB (±20 MB heap high-water), instant recovery to idle when rates drop. Note: in **debug** builds memory appears to grow under stress — that is the dev inspector retaining WebSocket frames, not app state; every app-side buffer is capped or latest-only. Judge memory in a release build.
+
 **Mini candlestick chart (bonus).** Drawn with plain Views (wick + body per candle) — no chart library. The server has no history API, so the series honestly builds from the live `candlestick_1m` stream: the forming candle updates in place and a new one appends each minute (capped at 40).
 
 **Theming (bonus).** Light/dark palettes under shared semantic tokens; `useTheme()` resolves a persisted preference (system/light/dark) against the OS color scheme, and the status bar style follows. The header pill cycles Auto → light → dark; MMKV persistence means the chosen theme is correct on the first frame.
