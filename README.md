@@ -46,18 +46,22 @@ src/
 │   ├── Toggle.tsx            #   Generic typed segmented control
 │   ├── ProductListItem.tsx   #   Memoized list row
 │   ├── FavoriteStar.tsx      #   Favorite toggle (store-connected)
-│   ├── ScreenHeader.tsx      #   Dark safe-area header shell
+│   ├── ScreenHeader.tsx      #   Themed safe-area header shell
 │   ├── TickerStats.tsx       #   Price block + stat tiles
 │   ├── StatTile.tsx          #   Label/value tile
 │   ├── Orderbook.tsx         #   Top-10 bids/asks with depth bars
 │   ├── TradesList.tsx        #   Last 30 trades with arrival flash
+│   ├── CandleChart.tsx       #   Pure-View mini candlestick chart
+│   ├── ThemeToggle.tsx       #   Auto / light / dark preference pill
 │   ├── ConnectionDot.tsx     #   Status-colored dot
 │   └── ConnectionFooter.tsx  #   Static connection status bar
 ├── hooks/                    # Stateful logic; the only layer screens talk to for data
 │   ├── useTickers.ts         #   Live tickers for N symbols (batched)
 │   ├── useOrderbook.ts       #   Top-of-book view (snapshot coalescing)
 │   ├── useTrades.ts          #   Rolling ring buffer of trades
+│   ├── useCandles.ts         #   Live candle series (forming candle + history)
 │   ├── useConnectionStatus.ts#   connected / connecting / disconnected
+│   ├── useTheme.ts           #   Preference + OS scheme -> resolved palette
 │   └── useDebouncedValue.ts  #   Generic debounce
 ├── services/                 # Transport + contracts; no React in here
 │   ├── config.ts             #   Server URLs (Metro-derived host), symbol list
@@ -65,10 +69,11 @@ src/
 │   └── socketService.ts      #   Connection manager (see below)
 ├── state/
 │   ├── mmkv.ts               #   App-wide MMKV instance + zustand adapter
-│   └── favoritesStore.ts     #   Persisted favorites (zustand + persist)
+│   ├── favoritesStore.ts     #   Persisted favorites (zustand + persist)
+│   └── themeStore.ts         #   Persisted theme preference (system/light/dark)
 ├── utils/
 │   └── formatters.ts         #   Price / % / compact-number / funding formatters
-└── theme.ts                  #   Color tokens
+└── theme.ts                  #   Light/dark palettes (semantic tokens)
 ```
 
 ## Approach
@@ -88,6 +93,8 @@ src/
 
 **Mini candlestick chart (bonus).** Drawn with plain Views (wick + body per candle) — no chart library. The server has no history API, so the series honestly builds from the live `candlestick_1m` stream: the forming candle updates in place and a new one appends each minute (capped at 40).
 
+**Theming (bonus).** Light/dark palettes under shared semantic tokens; `useTheme()` resolves a persisted preference (system/light/dark) against the OS color scheme, and the status bar style follows. The header pill cycles Auto → light → dark; MMKV persistence means the chosen theme is correct on the first frame.
+
 **Favorites.** Zustand + `persist` over MMKV. MMKV is synchronous, so the store hydrates before first render — no flash of unstarred rows, no rehydration handling.
 
 ## What I'd improve with more time
@@ -95,4 +102,4 @@ src/
 - **Stress-mode UI** — in-app Normal/Fast/Extreme presets driving the server's `POST /intervals` API (the generic `Toggle` component is ready for it).
 - **Unit tests** — `useTickers`, `useOrderbook` ring/flush behavior, and formatters.
 - **Viewport-scoped subscriptions** — ref-counting makes subscribing to only visible rows a one-line change; unnecessary at 6 symbols, required at 500.
-- **Dark mode** and an ErrorBoundary around the detail sections.
+- An **ErrorBoundary** around the detail sections.

@@ -7,7 +7,10 @@ import useTheme from '../hooks/useTheme';
 export default function ScreenHeader({ children }: { children: ReactNode }) {
   const palette = useTheme();
   return (
-    <SafeAreaView edges={['top']} style={[styles.header, { backgroundColor: palette.headerBg }]}>
+    <SafeAreaView
+      edges={['top']}
+      style={[styles.header, { backgroundColor: palette.headerBg, borderBottomColor: palette.border }]}
+    >
       {children}
     </SafeAreaView>
   );
@@ -17,5 +20,6 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 16,
     paddingBottom: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
 });

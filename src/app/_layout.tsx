@@ -1,5 +1,14 @@
 import { Stack } from 'expo-router';
+import { useResolvedScheme } from '../hooks/useTheme';
 
 export default function RootLayout() {
-  return <Stack screenOptions={{ statusBarStyle: 'light', headerShown: false }} />;
+  const scheme = useResolvedScheme();
+  return (
+    <Stack
+      screenOptions={{
+        statusBarStyle: scheme === 'dark' ? 'light' : 'dark',
+        headerShown: false,
+      }}
+    />
+  );
 }

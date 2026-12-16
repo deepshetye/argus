@@ -1,9 +1,5 @@
-// Tokens shared by both schemes (header is dark in both).
+// Tokens shared by both schemes.
 const shared = {
-  headerBg: 'rgb(24, 25, 30)',
-  headerText: '#fff',
-  fieldBg: 'rgb(40, 42, 50)',
-  activeBg: 'rgb(70, 74, 86)',
   muted: 'rgb(130, 134, 147)',
   /** Price up / buy side. */
   up: '#16a34a',
@@ -14,6 +10,10 @@ const shared = {
 
 const light = {
   ...shared,
+  headerBg: '#f6f7f9',
+  headerText: '#111',
+  fieldBg: '#e9ebef',
+  activeBg: '#ffffff',
   bg: '#fff',
   text: '#111',
   border: '#ddd',
@@ -24,6 +24,10 @@ const light = {
 
 const dark: typeof light = {
   ...shared,
+  headerBg: 'rgb(24, 25, 30)',
+  headerText: '#fff',
+  fieldBg: 'rgb(40, 42, 50)',
+  activeBg: 'rgb(70, 74, 86)',
   bg: 'rgb(16, 17, 20)',
   text: '#f3f4f6',
   border: 'rgb(50, 52, 60)',
@@ -34,4 +38,3 @@ const dark: typeof light = {
 
 export const palettes = { light, dark };
 export type Palette = typeof light;
-

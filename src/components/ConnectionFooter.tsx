@@ -16,7 +16,10 @@ export default function ConnectionFooter() {
   const palette = useTheme();
   const status = useConnectionStatus();
   return (
-    <SafeAreaView edges={['bottom']} style={{ backgroundColor: palette.headerBg }}>
+    <SafeAreaView
+      edges={['bottom']}
+      style={[styles.footer, { backgroundColor: palette.headerBg, borderTopColor: palette.border }]}
+    >
       <View style={styles.row}>
         <ConnectionDot size={8} />
         <AppText size={12} color={palette.muted}>
@@ -28,6 +31,7 @@ export default function ConnectionFooter() {
 }
 
 const styles = StyleSheet.create({
+  footer: { borderTopWidth: StyleSheet.hairlineWidth },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
