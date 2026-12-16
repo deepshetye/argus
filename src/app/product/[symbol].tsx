@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import AppText from '../../components/AppText';
 import FavoriteStar from '../../components/FavoriteStar';
 import ScreenHeader from '../../components/ScreenHeader';
+import TickerStats from '../../components/TickerStats';
 import useTickers from '../../hooks/useTickers';
 import { colors } from '../../theme';
 
@@ -31,9 +32,10 @@ export default function DetailScreen() {
           <FavoriteStar symbol={symbol} size={22} />
         </View>
       </ScreenHeader>
+      <TickerStats ticker={ticker} />
       <View style={styles.body}>
         <AppText size={14} color={colors.muted}>
-          Ticker stats, orderbook and trades coming next.
+          Orderbook and trades coming next.
         </AppText>
       </View>
     </View>
