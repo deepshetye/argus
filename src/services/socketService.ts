@@ -1,3 +1,4 @@
+import { AppState } from 'react-native';
 import { WS_URL } from './config';
 import type { Channel, ConnectionStatus, ServerMessage } from './types';
 
@@ -15,6 +16,26 @@ class SocketService {
   private listeners = new Map<string, Set<MessageListener>>();
   private reconnectAttempt = 0;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    // The OS can kill the socket while the app is backgrounded; on return,
+    // skip any pending backoff and reconnect immediately.
+    AppState.addEventListener('change', (state) => {
+      if (state !== 'active' || this.listeners.size === 0) return;
+      if (
+        this.ws &&
+        (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)
+      ) {
+        return;
+      }
+      if (this.reconnectTimer) {
+        clearTimeout(this.reconnectTimer);
+        this.reconnectTimer = null;
+      }
+      this.reconnectAttempt = 0;
+      this.connect();
+    });
+  }
 
   getStatus(): ConnectionStatus {
     return this.status;

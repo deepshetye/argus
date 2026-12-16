@@ -77,7 +77,7 @@ src/
 
 **One socket, ref-counted subscriptions.** `socketService` is a singleton over a single WebSocket. Subscriptions are keyed `channel:symbol` and ref-counted: the server `subscribe` is sent only for the first listener of a key and `unsubscribe` only when the last one leaves. The list and detail screens can share a ticker stream with zero duplicate traffic, and navigating away provably releases channels (no leaks — StrictMode-safe).
 
-**Reconnection.** Exponential backoff (1s → 15s cap). On reconnect, every active subscription is replayed in one grouped message. Status changes are broadcast and surfaced in the footer on every screen.
+**Reconnection.** Exponential backoff (1s → 15s cap). On reconnect, every active subscription is replayed in one grouped message. Status changes are broadcast and surfaced in the footer on every screen. On app foreground (`AppState`), any pending backoff is skipped and the socket reconnects immediately — the OS frequently kills sockets while the app is backgrounded.
 
 **Performance under high-frequency updates.** The server emits every 5–50 ms per channel; the UI deliberately does not render at that rate:
 
@@ -92,7 +92,6 @@ src/
 
 - **Stress-mode UI** — in-app Normal/Fast/Extreme presets driving the server's `POST /intervals` API (the generic `Toggle` component is ready for it).
 - **Unit tests** — `useTickers`, `useOrderbook` ring/flush behavior, and formatters.
-- **AppState handling** — force an immediate reconnect on foreground instead of waiting out the backoff timer.
 - **Mini candlestick chart** from the server's `candlestick_<res>` channel.
 - **Viewport-scoped subscriptions** — ref-counting makes subscribing to only visible rows a one-line change; unnecessary at 6 symbols, required at 500.
 - **Dark mode** and an ErrorBoundary around the detail sections.
