@@ -1,4 +1,6 @@
-export type Channel = 'v2/ticker' | 'l2_orderbook' | 'all_trades';
+export type Resolution = '1m' | '5m' | '15m' | '30m' | '1h' | '4h' | '1d' | '1w';
+
+export type Channel = 'v2/ticker' | 'l2_orderbook' | 'all_trades' | `candlestick_${Resolution}`;
 
 export type ConnectionStatus = 'connecting' | 'connected' | 'disconnected';
 
@@ -53,4 +55,23 @@ export interface TradeMessage {
   timestamp: number;
 }
 
-export type ServerMessage = TickerMessage | OrderbookMessage | TradeMessage | SubscriptionsAck;
+export interface CandlestickMessage {
+  type: `candlestick_${Resolution}`;
+  symbol: string;
+  resolution: Resolution;
+  /** Microseconds; changes when a new candle begins. */
+  candle_start_time: number;
+  open: string;
+  high: string;
+  low: string;
+  close: string;
+  volume: number;
+  timestamp: number;
+}
+
+export type ServerMessage =
+  | TickerMessage
+  | OrderbookMessage
+  | TradeMessage
+  | CandlestickMessage
+  | SubscriptionsAck;

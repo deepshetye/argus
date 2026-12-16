@@ -86,12 +86,13 @@ src/
 - Trades live in a capped ring buffer (30) — constant memory at any frequency. Rows are memoized and keyed by id; the arrival flash animates opacity only, on the native driver.
 - List rows are memoized; `tabular-nums` prevents numeric width shimmer; search input debounces filtering.
 
+**Mini candlestick chart (bonus).** Drawn with plain Views (wick + body per candle) — no chart library. The server has no history API, so the series honestly builds from the live `candlestick_1m` stream: the forming candle updates in place and a new one appends each minute (capped at 40).
+
 **Favorites.** Zustand + `persist` over MMKV. MMKV is synchronous, so the store hydrates before first render — no flash of unstarred rows, no rehydration handling.
 
 ## What I'd improve with more time
 
 - **Stress-mode UI** — in-app Normal/Fast/Extreme presets driving the server's `POST /intervals` API (the generic `Toggle` component is ready for it).
 - **Unit tests** — `useTickers`, `useOrderbook` ring/flush behavior, and formatters.
-- **Mini candlestick chart** from the server's `candlestick_<res>` channel.
 - **Viewport-scoped subscriptions** — ref-counting makes subscribing to only visible rows a one-line change; unnecessary at 6 symbols, required at 500.
 - **Dark mode** and an ErrorBoundary around the detail sections.

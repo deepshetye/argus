@@ -1,6 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import AppText from '../../components/AppText';
+import CandleChart from '../../components/CandleChart';
 import ConnectionFooter from '../../components/ConnectionFooter';
 import FavoriteStar from '../../components/FavoriteStar';
 import Orderbook from '../../components/Orderbook';
@@ -37,6 +38,7 @@ export default function DetailScreen() {
       </ScreenHeader>
       <ScrollView style={styles.scroll}>
         <TickerStats ticker={ticker} />
+        <CandleChart symbol={symbol} />
         <Orderbook symbol={symbol} />
         <TradesList symbol={symbol} />
       </ScrollView>
