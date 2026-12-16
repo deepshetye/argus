@@ -5,12 +5,13 @@ import ConnectionFooter from '../components/ConnectionFooter';
 import ProductListItem from '../components/ProductListItem';
 import ScreenHeader from '../components/ScreenHeader';
 import SearchInput from '../components/SearchInput';
+import ThemeToggle from '../components/ThemeToggle';
 import Toggle, { ToggleOption } from '../components/Toggle';
 import useDebouncedValue from '../hooks/useDebouncedValue';
 import useTickers from '../hooks/useTickers';
 import { useFavoritesStore } from '../state/favoritesStore';
+import useTheme from '../hooks/useTheme';
 import { SYMBOLS, ProductSymbol } from '../services/config';
-import { colors } from '../theme';
 
 type Filter = 'all' | 'favorites';
 
@@ -20,6 +21,7 @@ const FILTER_OPTIONS: ToggleOption<Filter>[] = [
 ];
 
 export default function ListScreen() {
+  const palette = useTheme();
   const [filter, setFilter] = useState<Filter>('all');
   const [search, setSearch] = useState('');
   const tickers = useTickers(SYMBOLS);
@@ -35,13 +37,16 @@ export default function ListScreen() {
   });
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: palette.bg }]}>
       <ScreenHeader>
         <View style={styles.headerRow}>
-          <AppText size={22} weight="700">
+          <AppText size={22} weight="700" color={palette.headerText}>
             Argus
           </AppText>
-          <Toggle options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
+          <View style={styles.headerRight}>
+            <ThemeToggle />
+            <Toggle options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
+          </View>
         </View>
         <SearchInput
           placeholder="Search by name or symbol..."
@@ -56,9 +61,9 @@ export default function ListScreen() {
         renderItem={({ item }: { item: ProductSymbol }) => (
           <ProductListItem symbol={item} ticker={tickers[item]} />
         )}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={() => <View style={[styles.separator, { backgroundColor: palette.border }]} />}
         ListEmptyComponent={
-          <AppText size={14} color={colors.muted} style={styles.empty}>
+          <AppText size={14} color={palette.muted} style={styles.empty}>
             {filter === 'favorites' && !query
               ? 'No favorites yet — tap ★ on a product to add it.'
               : 'No products match your search.'}
@@ -79,6 +84,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 10,
   },
-  separator: { height: StyleSheet.hairlineWidth, backgroundColor: '#ddd' },
+  separator: { height: StyleSheet.hairlineWidth },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   empty: { textAlign: 'center', marginTop: 48, paddingHorizontal: 24 },
 });

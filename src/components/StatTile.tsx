@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import useTheme from '../hooks/useTheme';
 import AppText from './AppText';
 
 type Props = {
@@ -8,13 +8,14 @@ type Props = {
   valueColor?: string;
 };
 
-export default function StatTile({ label, value, valueColor = colors.textDark }: Props) {
+export default function StatTile({ label, value, valueColor }: Props) {
+  const palette = useTheme();
   return (
     <View style={styles.tile}>
-      <AppText size={11} color={colors.muted}>
+      <AppText size={11} color={palette.muted}>
         {label.toUpperCase()}
       </AppText>
-      <AppText size={14} weight="600" color={valueColor}>
+      <AppText size={14} weight="600" color={valueColor ?? palette.text}>
         {value}
       </AppText>
     </View>

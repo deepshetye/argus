@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import useConnectionStatus from '../hooks/useConnectionStatus';
-import { colors } from '../theme';
+import useTheme from '../hooks/useTheme';
 import AppText from './AppText';
 import ConnectionDot from './ConnectionDot';
 
@@ -13,12 +13,13 @@ const LABELS = {
 
 /** Static bottom bar showing the live connection state. */
 export default function ConnectionFooter() {
+  const palette = useTheme();
   const status = useConnectionStatus();
   return (
-    <SafeAreaView edges={['bottom']} style={styles.footer}>
+    <SafeAreaView edges={['bottom']} style={{ backgroundColor: palette.headerBg }}>
       <View style={styles.row}>
         <ConnectionDot size={8} />
-        <AppText size={12} color={colors.muted}>
+        <AppText size={12} color={palette.muted}>
           {LABELS[status]}
         </AppText>
       </View>
@@ -27,7 +28,6 @@ export default function ConnectionFooter() {
 }
 
 const styles = StyleSheet.create({
-  footer: { backgroundColor: colors.headerBg },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

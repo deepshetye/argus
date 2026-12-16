@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View, ViewStyle } from 'react-native';
-import { colors } from '../theme';
+import useTheme from '../hooks/useTheme';
 import AppText from './AppText';
 
 export type ToggleOption<T extends string> = { value: T; label: string };
@@ -12,17 +12,18 @@ type Props<T extends string> = {
 };
 
 export default function Toggle<T extends string>({ options, value, onChange, style }: Props<T>) {
+  const palette = useTheme();
   return (
-    <View style={[styles.container, style]}>
+    <View style={[styles.container, { backgroundColor: palette.fieldBg }, style]}>
       {options.map((option) => {
         const active = option.value === value;
         return (
           <Pressable
             key={option.value}
             onPress={() => onChange(option.value)}
-            style={[styles.button, active && styles.buttonActive]}
+            style={[styles.button, active && { backgroundColor: palette.activeBg }]}
           >
-            <AppText size={14} weight="600" color={active ? colors.text : colors.muted}>
+            <AppText size={14} weight="600" color={active ? palette.headerText : palette.muted}>
               {option.label}
             </AppText>
           </Pressable>
@@ -35,7 +36,6 @@ export default function Toggle<T extends string>({ options, value, onChange, sty
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    backgroundColor: colors.fieldBg,
     borderRadius: 8,
     padding: 2,
   },
@@ -44,5 +44,4 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 6,
   },
-  buttonActive: { backgroundColor: colors.activeBg },
 });

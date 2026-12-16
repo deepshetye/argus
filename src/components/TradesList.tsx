@@ -1,17 +1,18 @@
 import { memo, useEffect, useRef } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import useTrades, { Trade } from '../hooks/useTrades';
-import { colors } from '../theme';
+import useTheme from '../hooks/useTheme';
 import AppText from './AppText';
 
 const numeric = { fontVariant: ['tabular-nums'] as const };
 
 const TradeRow = memo(function TradeRow({ trade }: { trade: Trade }) {
+  const palette = useTheme();
   const flash = useRef(new Animated.Value(0.15)).current;
   useEffect(() => {
     Animated.timing(flash, { toValue: 0, duration: 700, useNativeDriver: true }).start();
   }, [flash]);
-  const color = trade.side === 'buy' ? colors.up : colors.down;
+  const color = trade.side === 'buy' ? palette.up : palette.down;
   return (
     <View style={styles.row}>
       <Animated.View
@@ -21,13 +22,13 @@ const TradeRow = memo(function TradeRow({ trade }: { trade: Trade }) {
       <AppText size={13} weight="600" color={color} style={[styles.price, numeric]}>
         {trade.price}
       </AppText>
-      <AppText size={13} color={colors.textDark} style={[styles.size, numeric]}>
+      <AppText size={13} color={palette.text} style={[styles.size, numeric]}>
         {trade.size}
       </AppText>
       <AppText size={12} weight="700" color={color} style={styles.side}>
         {trade.side.toUpperCase()}
       </AppText>
-      <AppText size={12} color={colors.muted} style={[styles.time, numeric]}>
+      <AppText size={12} color={palette.muted} style={[styles.time, numeric]}>
         {trade.time}
       </AppText>
     </View>
@@ -35,29 +36,30 @@ const TradeRow = memo(function TradeRow({ trade }: { trade: Trade }) {
 });
 
 export default function TradesList({ symbol }: { symbol: string }) {
+  const palette = useTheme();
   const trades = useTrades(symbol);
 
   return (
     <View style={styles.container}>
-      <AppText size={16} weight="700" color={colors.textDark}>
+      <AppText size={16} weight="700" color={palette.text}>
         Recent Trades
       </AppText>
       <View style={styles.headerRow}>
-        <AppText size={11} color={colors.muted} style={styles.price}>
+        <AppText size={11} color={palette.muted} style={styles.price}>
           PRICE
         </AppText>
-        <AppText size={11} color={colors.muted} style={styles.size}>
+        <AppText size={11} color={palette.muted} style={styles.size}>
           SIZE
         </AppText>
-        <AppText size={11} color={colors.muted} style={styles.side}>
+        <AppText size={11} color={palette.muted} style={styles.side}>
           SIDE
         </AppText>
-        <AppText size={11} color={colors.muted} style={styles.time}>
+        <AppText size={11} color={palette.muted} style={styles.time}>
           TIME
         </AppText>
       </View>
       {trades.length === 0 ? (
-        <AppText size={13} color={colors.muted} style={styles.empty}>
+        <AppText size={13} color={palette.muted} style={styles.empty}>
           Waiting for trades…
         </AppText>
       ) : (

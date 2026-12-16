@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import useCandles, { Candle } from '../hooks/useCandles';
 import type { Resolution } from '../services/types';
-import { colors } from '../theme';
+import useTheme from '../hooks/useTheme';
 import AppText from './AppText';
 
 const CHART_HEIGHT = 120;
@@ -16,10 +16,11 @@ type CandleColumnProps = {
 };
 
 const CandleColumn = memo(function CandleColumn({ candle, min, max }: CandleColumnProps) {
+  const palette = useTheme();
   const range = max - min || 1;
   const y = (value: number) => ((max - value) / range) * CHART_HEIGHT;
   const up = candle.close >= candle.open;
-  const color = up ? colors.up : colors.down;
+  const color = up ? palette.up : palette.down;
   const bodyTop = y(Math.max(candle.open, candle.close));
   const bodyHeight = Math.max(Math.abs(y(candle.open) - y(candle.close)), 2);
   const wickTop = y(candle.high);
@@ -38,23 +39,24 @@ type Props = {
 };
 
 export default function CandleChart({ symbol, resolution = '1m' }: Props) {
+  const palette = useTheme();
   const candles = useCandles(symbol, resolution);
   const min = Math.min(...candles.map((c) => c.low));
   const max = Math.max(...candles.map((c) => c.high));
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { borderBottomColor: palette.border }]}>
       <View style={styles.titleRow}>
-        <AppText size={16} weight="700" color={colors.textDark}>
+        <AppText size={16} weight="700" color={palette.text}>
           Price Chart
         </AppText>
-        <AppText size={11} color={colors.muted}>
+        <AppText size={11} color={palette.muted}>
           {resolution} · builds from live data
         </AppText>
       </View>
       {candles.length === 0 ? (
         <View style={[styles.chart, styles.center]}>
-          <AppText size={13} color={colors.muted}>
+          <AppText size={13} color={palette.muted}>
             Waiting for candles…
           </AppText>
         </View>
@@ -75,7 +77,6 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     gap: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#ddd',
   },
   titleRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   chart: { height: CHART_HEIGHT, flexDirection: 'row', gap: CANDLE_GAP },

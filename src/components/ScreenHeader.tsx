@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors } from '../theme';
+import useTheme from '../hooks/useTheme';
 
 /** Dark status-bar-matching header container used at the top of every screen. */
 export default function ScreenHeader({ children }: { children: ReactNode }) {
+  const palette = useTheme();
   return (
-    <SafeAreaView edges={['top']} style={styles.header}>
+    <SafeAreaView edges={['top']} style={[styles.header, { backgroundColor: palette.headerBg }]}>
       {children}
     </SafeAreaView>
   );
@@ -14,7 +15,6 @@ export default function ScreenHeader({ children }: { children: ReactNode }) {
 
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: colors.headerBg,
     paddingHorizontal: 16,
     paddingBottom: 12,
   },

@@ -1,6 +1,6 @@
 import { Pressable } from 'react-native';
+import useTheme from '../hooks/useTheme';
 import { useFavoritesStore, useIsFavorite } from '../state/favoritesStore';
-import { colors } from '../theme';
 import AppText from './AppText';
 
 type Props = {
@@ -9,6 +9,7 @@ type Props = {
 };
 
 export default function FavoriteStar({ symbol, size = 20 }: Props) {
+  const palette = useTheme();
   const isFavorite = useIsFavorite(symbol);
   const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
   return (
@@ -17,7 +18,7 @@ export default function FavoriteStar({ symbol, size = 20 }: Props) {
       onPress={() => toggleFavorite(symbol)}
       accessibilityLabel={isFavorite ? `Unfavorite ${symbol}` : `Favorite ${symbol}`}
     >
-      <AppText size={size} color={isFavorite ? colors.star : colors.starInactive}>
+      <AppText size={size} color={isFavorite ? palette.star : palette.starInactive}>
         ★
       </AppText>
     </Pressable>

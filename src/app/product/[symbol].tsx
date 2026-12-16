@@ -8,28 +8,29 @@ import Orderbook from '../../components/Orderbook';
 import ScreenHeader from '../../components/ScreenHeader';
 import TickerStats from '../../components/TickerStats';
 import TradesList from '../../components/TradesList';
+import useTheme from '../../hooks/useTheme';
 import useTickers from '../../hooks/useTickers';
-import { colors } from '../../theme';
 
 export default function DetailScreen() {
+  const palette = useTheme();
   const { symbol = '' } = useLocalSearchParams<{ symbol: string }>();
   const tickers = useTickers(symbol ? [symbol] : []);
   const ticker = tickers[symbol];
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: palette.bg }]}>
       <ScreenHeader>
         <View style={styles.headerRow}>
           <Pressable hitSlop={10} onPress={() => router.back()} accessibilityLabel="Go back">
-            <AppText size={22} weight="600">
+            <AppText size={22} weight="600" color={palette.headerText}>
               ←
             </AppText>
           </Pressable>
           <View style={styles.titleBlock}>
-            <AppText size={18} weight="700">
+            <AppText size={18} weight="700" color={palette.headerText}>
               {symbol}
             </AppText>
-            <AppText size={12} color={colors.muted}>
+            <AppText size={12} color={palette.muted}>
               {ticker?.description ?? ''}
             </AppText>
           </View>

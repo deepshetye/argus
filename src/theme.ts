@@ -35,5 +35,3 @@ const dark: typeof light = {
 export const palettes = { light, dark };
 export type Palette = typeof light;
 
-// TODO(theme-migration): legacy static alias; components move to useTheme().
-export const colors = { ...light, textDark: light.text, text: shared.headerText };

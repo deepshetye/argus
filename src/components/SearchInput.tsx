@@ -1,25 +1,28 @@
 import { StyleSheet, TextInput, TextInputProps } from 'react-native';
-import { colors } from '../theme';
+import useTheme from '../hooks/useTheme';
 
 export default function SearchInput({ style, ...rest }: TextInputProps) {
+  const palette = useTheme();
   return (
     <TextInput
-      placeholderTextColor={colors.muted}
+      placeholderTextColor={palette.muted}
       autoCorrect={false}
       autoCapitalize="none"
       {...rest}
-      style={[styles.input, style]}
+      style={[
+        styles.input,
+        { backgroundColor: palette.fieldBg, color: palette.headerText },
+        style,
+      ]}
     />
   );
 }
 
 const styles = StyleSheet.create({
   input: {
-    backgroundColor: colors.fieldBg,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    color: colors.text,
     fontSize: 15,
   },
 });

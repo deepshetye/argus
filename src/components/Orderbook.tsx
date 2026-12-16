@@ -1,27 +1,28 @@
 import { StyleSheet, View } from 'react-native';
 import useOrderbook, { OrderbookRow } from '../hooks/useOrderbook';
-import { colors } from '../theme';
+import useTheme from '../hooks/useTheme';
 import AppText from './AppText';
 
 const numeric = { fontVariant: ['tabular-nums'] as const };
 
 function LevelRow({ row, side, maxTotal }: { row?: OrderbookRow; side: 'bid' | 'ask'; maxTotal: number }) {
+  const palette = useTheme();
   const widthPct = row && maxTotal > 0 ? (row.total / maxTotal) * 100 : 0;
   return (
     <View style={styles.row}>
       <View
         style={[
           styles.depthBar,
-          { width: `${widthPct}%`, backgroundColor: side === 'ask' ? colors.downFaint : colors.upFaint },
+          { width: `${widthPct}%`, backgroundColor: side === 'ask' ? palette.downFaint : palette.upFaint },
         ]}
       />
-      <AppText size={13} weight="600" color={side === 'ask' ? colors.down : colors.up} style={[styles.price, numeric]}>
+      <AppText size={13} weight="600" color={side === 'ask' ? palette.down : palette.up} style={[styles.price, numeric]}>
         {row?.price ?? ''}
       </AppText>
-      <AppText size={13} color={colors.textDark} style={[styles.size, numeric]}>
+      <AppText size={13} color={palette.text} style={[styles.size, numeric]}>
         {row?.size ?? ''}
       </AppText>
-      <AppText size={13} color={colors.muted} style={[styles.total, numeric]}>
+      <AppText size={13} color={palette.muted} style={[styles.total, numeric]}>
         {row ? row.total.toFixed(3) : ''}
       </AppText>
     </View>
@@ -29,6 +30,7 @@ function LevelRow({ row, side, maxTotal }: { row?: OrderbookRow; side: 'bid' | '
 }
 
 export default function Orderbook({ symbol, depth = 10 }: { symbol: string; depth?: number }) {
+  const palette = useTheme();
   const view = useOrderbook(symbol, depth);
 
   // Fixed row slots keyed by position: rows update in place, never remount,
@@ -36,18 +38,18 @@ export default function Orderbook({ symbol, depth = 10 }: { symbol: string; dept
   const slots = Array.from({ length: depth });
 
   return (
-    <View style={styles.container}>
-      <AppText size={16} weight="700" color={colors.textDark}>
+    <View style={[styles.container, { borderBottomColor: palette.border }]}>
+      <AppText size={16} weight="700" color={palette.text}>
         Orderbook
       </AppText>
       <View style={styles.headerRow}>
-        <AppText size={11} color={colors.muted} style={styles.price}>
+        <AppText size={11} color={palette.muted} style={styles.price}>
           PRICE
         </AppText>
-        <AppText size={11} color={colors.muted} style={styles.size}>
+        <AppText size={11} color={palette.muted} style={styles.size}>
           SIZE
         </AppText>
-        <AppText size={11} color={colors.muted} style={styles.total}>
+        <AppText size={11} color={palette.muted} style={styles.total}>
           TOTAL
         </AppText>
       </View>
@@ -56,7 +58,7 @@ export default function Orderbook({ symbol, depth = 10 }: { symbol: string; dept
         <LevelRow key={`ask-${i}`} side="ask" row={view?.asks[depth - 1 - i]} maxTotal={view?.maxTotal ?? 0} />
       ))}
       <View style={styles.spreadRow}>
-        <AppText size={12} weight="600" color={colors.muted} style={numeric}>
+        <AppText size={12} weight="600" color={palette.muted} style={numeric}>
           {view
             ? `Spread: ${view.spread.toFixed(2)} (${view.spreadPct.toFixed(3)}%)`
             : 'Loading orderbook…'}
@@ -75,7 +77,6 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     gap: 6,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#ddd',
   },
   headerRow: { flexDirection: 'row', paddingVertical: 4 },
   row: {
