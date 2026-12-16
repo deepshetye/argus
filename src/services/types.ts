@@ -1,0 +1,33 @@
+export type Channel = 'v2/ticker' | 'l2_orderbook' | 'all_trades';
+
+export type ConnectionStatus = 'connecting' | 'connected' | 'disconnected';
+
+export interface SubscribePayload {
+  channels: { name: Channel; symbols?: string[] }[];
+}
+
+export interface SubscriptionsAck {
+  type: 'subscriptions';
+  payload: SubscribePayload;
+}
+
+// Subset of the server's v2/ticker payload that the app consumes.
+export interface TickerMessage {
+  type: 'v2/ticker';
+  symbol: string;
+  description: string;
+  close: number;
+  open: number;
+  high: number;
+  low: number;
+  mark_price: string;
+  spot_price: string;
+  volume: number;
+  turnover_usd: number;
+  funding_rate: string;
+  /** Ratio vs 24h ago, e.g. "1.0123" => +1.23% */
+  ltp_change_24h: string;
+  timestamp: number;
+}
+
+export type ServerMessage = TickerMessage | SubscriptionsAck;
