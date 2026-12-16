@@ -6,6 +6,7 @@ import ConnectionFooter from '../../components/ConnectionFooter';
 import FavoriteStar from '../../components/FavoriteStar';
 import Orderbook from '../../components/Orderbook';
 import ScreenHeader from '../../components/ScreenHeader';
+import StressModeBar from '../../components/StressModeBar';
 import TickerStats from '../../components/TickerStats';
 import TradesList from '../../components/TradesList';
 import useTheme from '../../hooks/useTheme';
@@ -39,6 +40,7 @@ export default function DetailScreen() {
       </ScreenHeader>
       <ScrollView style={styles.scroll}>
         <TickerStats ticker={ticker} />
+        <StressModeBar />
         <CandleChart symbol={symbol} />
         <Orderbook symbol={symbol} />
         <TradesList symbol={symbol} />

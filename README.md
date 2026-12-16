@@ -53,6 +53,7 @@ src/
 │   ├── TradesList.tsx        #   Last 30 trades with arrival flash
 │   ├── CandleChart.tsx       #   Pure-View mini candlestick chart
 │   ├── ThemeToggle.tsx       #   Auto / light / dark preference pill
+│   ├── StressModeBar.tsx     #   1x/2x/4x server-rate presets
 │   ├── ConnectionDot.tsx     #   Status-colored dot
 │   └── ConnectionFooter.tsx  #   Static connection status bar
 ├── hooks/                    # Stateful logic; the only layer screens talk to for data
@@ -66,9 +67,11 @@ src/
 ├── services/                 # Transport + contracts; no React in here
 │   ├── config.ts             #   Server URLs (Metro-derived host), symbol list
 │   ├── types.ts              #   Typed WS messages (ticker, orderbook, trade)
+│   ├── intervalsService.ts   #   Stress presets -> POST /intervals (HTTP)
 │   └── socketService.ts      #   Connection manager (see below)
 ├── state/
 │   ├── mmkv.ts               #   App-wide MMKV instance + zustand adapter
+│   ├── stressStore.ts        #   Applied stress level (in-memory)
 │   ├── favoritesStore.ts     #   Persisted favorites (zustand + persist)
 │   └── themeStore.ts         #   Persisted theme preference (system/light/dark)
 ├── utils/
@@ -93,6 +96,8 @@ src/
 
 Measured (iOS simulator, **release** build, detail screen open, server at max rates — trades 1–5 ms, 500-level orderbook 5–10 ms, ticker 5–10 ms, sustained 80 s): CPU ~45% of one core (idle ~30%), memory flat at ~350 MB (±20 MB heap high-water), instant recovery to idle when rates drop. Note: in **debug** builds memory appears to grow under stress — that is the dev inspector retaining WebSocket frames, not app state; every app-side buffer is capped or latest-only. Judge memory in a release build.
 
+**Stress Test Mode (bonus).** 1x / 2x / 4x rate presets on the detail screen drive the server's `POST /intervals` runtime config API (global, all channels) — intervals are the server defaults divided by the multiplier. The optimizations that keep the app usable at Extreme are the batching/coalescing measures above — measured results included.
+
 **Mini candlestick chart (bonus).** Drawn with plain Views (wick + body per candle) — no chart library. The server has no history API, so the series honestly builds from the live `candlestick_1m` stream: the forming candle updates in place and a new one appends each minute (capped at 40).
 
 **Theming (bonus).** Light/dark palettes under shared semantic tokens; `useTheme()` resolves a persisted preference (system/light/dark) against the OS color scheme, and the status bar style follows. The header pill cycles Auto → light → dark; MMKV persistence means the chosen theme is correct on the first frame.
@@ -101,7 +106,6 @@ Measured (iOS simulator, **release** build, detail screen open, server at max ra
 
 ## What I'd improve with more time
 
-- **Stress-mode UI** — in-app Normal/Fast/Extreme presets driving the server's `POST /intervals` API (the generic `Toggle` component is ready for it).
 - **Unit tests** — `useTickers`, `useOrderbook` ring/flush behavior, and formatters.
 - **Viewport-scoped subscriptions** — ref-counting makes subscribing to only visible rows a one-line change; unnecessary at 6 symbols, required at 500.
 - An **ErrorBoundary** around the detail sections.
