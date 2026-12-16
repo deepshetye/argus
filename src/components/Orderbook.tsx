@@ -3,11 +3,6 @@ import useOrderbook, { OrderbookRow } from '../hooks/useOrderbook';
 import { colors } from '../theme';
 import AppText from './AppText';
 
-const ASK = '#dc2626';
-const BID = '#16a34a';
-const ASK_BAR = 'rgba(220, 38, 38, 0.08)';
-const BID_BAR = 'rgba(22, 163, 74, 0.10)';
-
 const numeric = { fontVariant: ['tabular-nums'] as const };
 
 function LevelRow({ row, side, maxTotal }: { row?: OrderbookRow; side: 'bid' | 'ask'; maxTotal: number }) {
@@ -17,13 +12,13 @@ function LevelRow({ row, side, maxTotal }: { row?: OrderbookRow; side: 'bid' | '
       <View
         style={[
           styles.depthBar,
-          { width: `${widthPct}%`, backgroundColor: side === 'ask' ? ASK_BAR : BID_BAR },
+          { width: `${widthPct}%`, backgroundColor: side === 'ask' ? colors.downFaint : colors.upFaint },
         ]}
       />
-      <AppText size={13} weight="600" color={side === 'ask' ? ASK : BID} style={[styles.price, numeric]}>
+      <AppText size={13} weight="600" color={side === 'ask' ? colors.down : colors.up} style={[styles.price, numeric]}>
         {row?.price ?? ''}
       </AppText>
-      <AppText size={13} color="#111" style={[styles.size, numeric]}>
+      <AppText size={13} color={colors.textDark} style={[styles.size, numeric]}>
         {row?.size ?? ''}
       </AppText>
       <AppText size={13} color={colors.muted} style={[styles.total, numeric]}>
@@ -42,7 +37,7 @@ export default function Orderbook({ symbol, depth = 10 }: { symbol: string; dept
 
   return (
     <View style={styles.container}>
-      <AppText size={16} weight="700" color="#111">
+      <AppText size={16} weight="700" color={colors.textDark}>
         Orderbook
       </AppText>
       <View style={styles.headerRow}>

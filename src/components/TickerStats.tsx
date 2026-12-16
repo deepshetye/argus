@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import type { TickerMessage } from '../services/types';
 import { formatChange, formatCompact, formatFundingRate, formatPrice } from '../utils/formatters';
+import { colors } from '../theme';
 import AppText from './AppText';
 import StatTile from './StatTile';
 
@@ -9,10 +10,10 @@ export default function TickerStats({ ticker }: { ticker?: TickerMessage }) {
   return (
     <View style={styles.container}>
       <View style={styles.priceRow}>
-        <AppText size={28} weight="700" color="#111">
+        <AppText size={28} weight="700" color={colors.textDark}>
           {formatPrice(ticker?.close)}
         </AppText>
-        <AppText size={15} weight="600" color={change >= 0 ? '#16a34a' : '#dc2626'}>
+        <AppText size={15} weight="600" color={change >= 0 ? colors.up : colors.down}>
           {formatChange(ticker?.ltp_change_24h)}
         </AppText>
       </View>

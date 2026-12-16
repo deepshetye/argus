@@ -18,7 +18,7 @@ function ProductListItem({ symbol, ticker }: Props) {
     <Pressable style={styles.row} onPress={() => router.push(`/product/${symbol}`)}>
       <FavoriteStar symbol={symbol} />
       <View style={[styles.cell, styles.grow]}>
-        <AppText size={16} weight="600" color="#111">
+        <AppText size={16} weight="600" color={colors.textDark}>
           {symbol}
         </AppText>
         <AppText size={12} color={colors.muted}>
@@ -26,10 +26,10 @@ function ProductListItem({ symbol, ticker }: Props) {
         </AppText>
       </View>
       <View style={[styles.cell, styles.cellRight]}>
-        <AppText size={16} weight="600" color="#111">
+        <AppText size={16} weight="600" color={colors.textDark}>
           {formatPrice(ticker?.close)}
         </AppText>
-        <AppText size={12} weight="600" color={change >= 0 ? '#16a34a' : '#dc2626'}>
+        <AppText size={12} weight="600" color={change >= 0 ? colors.up : colors.down}>
           {formatChange(ticker?.ltp_change_24h)}
         </AppText>
       </View>

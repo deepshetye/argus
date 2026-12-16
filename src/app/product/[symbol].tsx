@@ -1,10 +1,12 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import AppText from '../../components/AppText';
+import ConnectionFooter from '../../components/ConnectionFooter';
 import FavoriteStar from '../../components/FavoriteStar';
 import Orderbook from '../../components/Orderbook';
 import ScreenHeader from '../../components/ScreenHeader';
 import TickerStats from '../../components/TickerStats';
+import TradesList from '../../components/TradesList';
 import useTickers from '../../hooks/useTickers';
 import { colors } from '../../theme';
 
@@ -33,21 +35,19 @@ export default function DetailScreen() {
           <FavoriteStar symbol={symbol} size={22} />
         </View>
       </ScreenHeader>
-      <ScrollView>
+      <ScrollView style={styles.scroll}>
         <TickerStats ticker={ticker} />
         <Orderbook symbol={symbol} />
-        <View style={styles.body}>
-          <AppText size={14} color={colors.muted}>
-            Recent trades coming next.
-          </AppText>
-        </View>
+        <TradesList symbol={symbol} />
       </ScrollView>
+      <ConnectionFooter />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  scroll: { flex: 1 },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -55,5 +55,4 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   titleBlock: { flex: 1, gap: 2 },
-  body: { alignItems: 'center', paddingVertical: 32 },
 });

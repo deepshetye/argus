@@ -42,4 +42,15 @@ export interface OrderbookMessage {
   timestamp: number;
 }
 
-export type ServerMessage = TickerMessage | OrderbookMessage | SubscriptionsAck;
+export interface TradeMessage {
+  type: 'all_trades';
+  symbol: string;
+  price: string;
+  size: number;
+  buyer_role: 'maker' | 'taker';
+  seller_role: 'maker' | 'taker';
+  /** Microseconds. */
+  timestamp: number;
+}
+
+export type ServerMessage = TickerMessage | OrderbookMessage | TradeMessage | SubscriptionsAck;

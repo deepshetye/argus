@@ -8,7 +8,7 @@ type Props = {
   valueColor?: string;
 };
 
-export default function StatTile({ label, value, valueColor = '#111' }: Props) {
+export default function StatTile({ label, value, valueColor = colors.textDark }: Props) {
   return (
     <View style={styles.tile}>
       <AppText size={11} color={colors.muted}>

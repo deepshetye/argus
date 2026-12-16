@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import AppText from '../components/AppText';
-import ConnectionDot from '../components/ConnectionDot';
+import ConnectionFooter from '../components/ConnectionFooter';
 import ProductListItem from '../components/ProductListItem';
 import ScreenHeader from '../components/ScreenHeader';
 import SearchInput from '../components/SearchInput';
@@ -38,12 +38,9 @@ export default function ListScreen() {
     <View style={styles.screen}>
       <ScreenHeader>
         <View style={styles.headerRow}>
-          <View style={styles.brand}>
-            <AppText size={22} weight="700">
-              Argus
-            </AppText>
-            <ConnectionDot />
-          </View>
+          <AppText size={22} weight="700">
+            Argus
+          </AppText>
           <Toggle options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
         </View>
         <SearchInput
@@ -53,6 +50,7 @@ export default function ListScreen() {
         />
       </ScreenHeader>
       <FlatList
+        style={styles.list}
         data={visibleSymbols}
         keyExtractor={(symbol) => symbol}
         renderItem={({ item }: { item: ProductSymbol }) => (
@@ -67,13 +65,14 @@ export default function ListScreen() {
           </AppText>
         }
       />
+      <ConnectionFooter />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  list: { flex: 1 },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
