@@ -30,7 +30,7 @@ function toTrade(message: TradeMessage): Trade {
  * Incoming trades are buffered and flushed on an interval; the list is
  * capped at `limit`, so memory stays constant at any update frequency.
  */
-export function useTrades(symbol: string, limit = 10) {
+export function useTrades(symbol: string, limit = 30) {
   const [trades, setTrades] = useState<Trade[]>([]);
   const pending = useRef<Trade[]>([]);
 
