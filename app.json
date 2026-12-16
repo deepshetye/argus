@@ -2,6 +2,8 @@
   "expo": {
     "name": "argus",
     "slug": "argus",
+    "scheme": "argus",
+    "plugins": ["expo-router"],
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
