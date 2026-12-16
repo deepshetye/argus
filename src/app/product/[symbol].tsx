@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import AppText from '../../components/AppText';
 import FavoriteStar from '../../components/FavoriteStar';
+import Orderbook from '../../components/Orderbook';
 import ScreenHeader from '../../components/ScreenHeader';
 import TickerStats from '../../components/TickerStats';
 import useTickers from '../../hooks/useTickers';
@@ -32,12 +33,15 @@ export default function DetailScreen() {
           <FavoriteStar symbol={symbol} size={22} />
         </View>
       </ScreenHeader>
-      <TickerStats ticker={ticker} />
-      <View style={styles.body}>
-        <AppText size={14} color={colors.muted}>
-          Orderbook and trades coming next.
-        </AppText>
-      </View>
+      <ScrollView>
+        <TickerStats ticker={ticker} />
+        <Orderbook symbol={symbol} />
+        <View style={styles.body}>
+          <AppText size={14} color={colors.muted}>
+            Recent trades coming next.
+          </AppText>
+        </View>
+      </ScrollView>
     </View>
   );
 }
@@ -51,5 +55,5 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   titleBlock: { flex: 1, gap: 2 },
-  body: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  body: { alignItems: 'center', paddingVertical: 32 },
 });

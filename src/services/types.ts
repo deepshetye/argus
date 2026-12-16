@@ -30,4 +30,16 @@ export interface TickerMessage {
   timestamp: number;
 }
 
-export type ServerMessage = TickerMessage | SubscriptionsAck;
+export type OrderbookLevel = [price: string, size: string];
+
+export interface OrderbookMessage {
+  type: 'l2_orderbook';
+  symbol: string;
+  /** Best bid first (descending price), 500 levels. */
+  bids: OrderbookLevel[];
+  /** Best ask first (ascending price), 500 levels. */
+  asks: OrderbookLevel[];
+  timestamp: number;
+}
+
+export type ServerMessage = TickerMessage | OrderbookMessage | SubscriptionsAck;
